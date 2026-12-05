@@ -1,0 +1,22 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.gamai-io/gamai-preflight",
+  "title": "GAMAI Preflight",
+  "description": "One preflight gate: injection text check plus agent-like access-log check, one verdict.",
+  "version": "0.1.0",
+  "repository": {
+    "url": "https://github.com/gamai-io/gamai-preflight",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "pypi",
+      "identifier": "gamai-preflight",
+      "version": "0.1.0",
+      "transport": {
+        "type": "stdio"
+      },
+      "runtimeHint": "python"
+    }
+  ]
+}

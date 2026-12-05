@@ -1,0 +1,50 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gamai-preflight"
+version = "0.1.0"
+description = "One preflight gate for agent ingress: prompt-injection text check (gamai-guard) + agent-like client check (gamai-tripwire), one verdict with evidence."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "Apache-2.0" }
+authors = [{ name = "GAMA", email = "info@gamai.io" }]
+keywords = ["agents", "prompt-injection", "security", "access-log", "detection", "guardrails", "mcp"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: Apache Software License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Security",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "gamai-guard==1.5.17",
+    "gamai-tripwire==0.9.9",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=7"]
+
+[project.scripts]
+gamai-preflight = "gamai_preflight.cli:main"
+gamai-preflight-mcp = "gamai_preflight.mcp_server:main"
+
+[project.urls]
+Homepage = "https://gamai.io"
+Repository = "https://github.com/gamai-io/gamai-preflight"
+Issues = "https://github.com/gamai-io/gamai-preflight/issues"
+
+[tool.setuptools]
+packages = ["gamai_preflight"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
